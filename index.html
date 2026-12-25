@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Drama Heroine Are You? — Story Quiz</title>
+<meta name="description" content="Take this free 1-minute story quiz and find out which drama heroine you really are.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #1a0f14; color: #f5e9ec;
+         min-height: 100vh; display: flex; justify-content: center; padding: 24px 16px; }
+  .card { max-width: 560px; width: 100%; background: #2a1620; border: 1px solid #4a2436;
+          border-radius: 16px; padding: 32px 24px; height: fit-content; }
+  h1 { font-size: 28px; line-height: 1.25; margin-bottom: 10px; color: #ffd9e3; }
+  .sub { font-family: Arial, sans-serif; font-size: 15px; color: #c9a7b4; margin-bottom: 24px; }
+  .q { font-size: 19px; margin: 22px 0 12px; }
+  .opt { display: block; width: 100%; text-align: left; font-family: Arial, sans-serif;
+         font-size: 16px; background: #3a1e2c; color: #f5e9ec; border: 1px solid #5c2f45;
+         border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; }
+  .opt:hover { background: #4a2436; }
+  .opt.picked { background: #7a1f3d; border-color: #c94f78; }
+  #result { display: none; margin-top: 26px; background: #1f2a1a; border: 1px solid #3f5c33;
+            border-radius: 12px; padding: 20px; }
+  #result h2 { font-size: 22px; color: #cde6bf; margin-bottom: 8px; }
+  #result p { font-family: Arial, sans-serif; font-size: 15px; line-height: 1.55; color: #e3efdb; }
+  .sponsored { margin-top: 30px; border-top: 1px dashed #5c2f45; padding-top: 18px; }
+  .sponsored .label { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px;
+                      text-transform: uppercase; color: #9a7a88; margin-bottom: 10px; }
+  .sponsored a { display: block; text-align: center; font-family: Arial, sans-serif;
+                 font-size: 16px; font-weight: bold; background: #7a1f3d; color: #fff;
+                 text-decoration: none; border-radius: 10px; padding: 15px 16px; }
+  .sponsored .note { font-family: Arial, sans-serif; font-size: 12px; color: #9a7a88;
+                     margin-top: 8px; text-align: center; }
+  footer { font-family: Arial, sans-serif; font-size: 12px; color: #7d5f6d;
+           margin-top: 28px; text-align: center; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Which Drama Heroine Are You?</h1>
+  <p class="sub">Answer 3 questions. Your result is free — no sign-up needed.</p>
+
+  <div id="quiz"></div>
+
+  <div id="result">
+    <h2 id="result-title"></h2>
+    <p id="result-text"></p>
+  </div>
+
+  <div class="sponsored">
+    <div class="label">Sponsored</div>
+    <!-- Asad ka Adsterra Smartlink (2026-12-25 ko diya).
+         Link bilkul waisa hi rakha hai jaisa dashboard se mila — tracking
+         parameter jodne se pehle dashboard mein confirm karna hai.
+         Har source ke liye alag Smartlink banana zyada safe hai. -->
+    <a href="https://asiafilm.org/4/5f4d81e3db0296635b82d99189765842" target="_blank" rel="nofollow sponsored noopener">
+      See Today's Partner Offers
+    </a>
+    <p class="note">This button opens offers from our advertising partners.</p>
+  </div>
+
+  <footer>
+    This quiz is for entertainment only.<br>
+    We may earn a commission from sponsored links on this page.
+  </footer>
+</div>
+
+<script>
+const questions = [
+  { q: "Your husband comes home late with a stranger's perfume on his shirt. You…",
+    opts: [
+      ["Say nothing. Watch. Collect proof.", "queen"],
+      ["Ask him directly, right now.", "heiress"],
+      ["Cry alone, then forgive him.", "maid"],
+      ["Check his phone while he sleeps.", "spy"]
+    ]},
+  { q: "At a family dinner, your mother-in-law insults you in front of everyone. You…",
+    opts: [
+      ["Smile sweetly — and remember every word.", "queen"],
+      ["Answer back with grace and facts.", "heiress"],
+      ["Lower your head and serve the tea.", "maid"],
+      ["Record it. Evidence is power.", "spy"]
+    ]},
+  { q: "You discover a secret that could destroy the family that hurt you. You…",
+    opts: [
+      ["Wait for the perfect moment to reveal it.", "queen"],
+      ["Reveal it publicly, with proof.", "heiress"],
+      ["Keep it hidden. Peace matters more.", "maid"],
+      ["Use it quietly to protect yourself.", "spy"]
+    ]}
+];
+
+const results = {
+  queen:   ["👑 The Silent Queen",
+            "You never shout. You watch, you wait, and when you finally move, the whole family feels it. Your revenge is patient — and that is exactly why it works."],
+  heiress: ["💎 The Fearless Heiress",
+            "You were never meant to beg for respect. You speak the truth to anyone's face, and deep down, everyone knows the house runs because of you."],
+  maid:    ["🌸 The Kind-Hearted Maid",
+            "You forgive more than anyone deserves. But remember: kindness without boundaries becomes a cage. Your story turns the day you finally choose yourself."],
+  spy:     ["🕵️ The Secret Spy",
+            "Nothing escapes you. While others cry or shout, you are already three steps ahead — with screenshots. Knowledge is your weapon, and you use it well."]
+};
+
+const quizEl = document.getElementById('quiz');
+const answers = new Array(questions.length).fill(null);
+
+questions.forEach((item, qi) => {
+  const q = document.createElement('div');
+  q.className = 'q';
+  q.textContent = (qi + 1) + '. ' + item.q;
+  quizEl.appendChild(q);
+  item.opts.forEach(([text, key]) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = text;
+    b.onclick = () => {
+      answers[qi] = key;
+      [...quizEl.querySelectorAll('.opt')].forEach(el => {
+        if (el.dataset.q == qi) el.classList.remove('picked');
+      });
+      b.classList.add('picked');
+      if (answers.every(a => a)) showResult();
+    };
+    b.dataset.q = qi;
+    quizEl.appendChild(b);
+  });
+});
+
+function showResult() {
+  const counts = {};
+  answers.forEach(a => counts[a] = (counts[a] || 0) + 1);
+  const winner = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+  document.getElementById('result-title').textContent = results[winner][0];
+  document.getElementById('result-text').textContent = results[winner][1];
+  const r = document.getElementById('result');
+  r.style.display = 'block';
+  r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>
